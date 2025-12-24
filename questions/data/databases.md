@@ -32,6 +32,17 @@
 **Follow-ups:**
 - Why are restore tests more important than backup tests?
 
+#### Q: Why is Elasticsearch often faster than traditional databases for search? What’s the main reason?
+
+**Answer:**
+- **Main reason: an inverted index.** It pre-builds a “term → list of matching documents” structure, so searches can jump straight to the right documents instead of scanning lots of rows.
+- It’s optimized for **search/read workloads**, not transactions (constraints, strict ACID behavior, etc.).
+- It usually avoids expensive **joins** by storing data denormalized for query-time speed.
+- It scales search by splitting data into **shards** and running the query in parallel across them.
+
+**Follow-ups:**
+- When would you prefer a relational database over Elasticsearch (and why)?
+
 ## Senior DevOps Engineer
 
 #### Q: Explain replication, failover, and consistency tradeoffs.
@@ -54,5 +65,16 @@
 
 **Follow-ups:**
 - What’s your strategy for schema migrations with minimal downtime?
+
+#### Q: What is Index Lifecycle Management (ILM) in Elasticsearch and how does it affect performance and costs?
+
+**Answer:**
+- **ILM (Index Lifecycle Management)** automates the management of indices as they age, moving them through phases (Hot, Warm, Cold, Frozen, Delete).
+- **Performance:** It keeps "hot" nodes lean by offloading older data to slower tiers, ensuring fresh data has access to high-performance CPU/SSD resources. It can also shrink or force-merge old indices to optimize them for search.
+- **Costs:** It enables a tiered storage strategy where older, less-frequently accessed data is moved to cheaper hardware (HDDs) or object storage (S3), and eventually deleted automatically.
+
+**Follow-ups:**
+- Describe the typical phases in a "Hot-Warm-Cold" architecture.
+- What happens if a shard relocation fails during an ILM transition?
 
 
